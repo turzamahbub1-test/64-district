@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>৬৪ জেলার বাংলাদেশ — ভ্রমণ ও তথ্যের ব্লগ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--ink:#16241b;--mute:#5d6b62;--brand:#0b7a4b;--brand2:#d62839;--line:#e2e8e0;--shadow:0 8px 28px rgba(20,50,30,.10);--r:18px}
+:root[data-theme=dark]{--bg:#0e1511;--card:#17211b;--ink:#e8f0ea;--mute:#98a89d;--brand:#3ddc97;--line:#26352c;--shadow:0 8px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .3s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;gap:1rem}
+.logo{font-weight:700;font-size:1.25rem;color:var(--brand)}
+.logo span{color:var(--brand2)}
+nav{display:flex;gap:1.3rem;align-items:center}
+nav a{font-weight:500;color:var(--mute)}nav a:hover{color:var(--brand)}
+.btn{border:0;background:var(--brand);color:#fff;padding:.55rem 1.2rem;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.icon{background:var(--card);border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(135deg,#0b7a4b,#06412a);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.0;transition:opacity 1s}
+.hero img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(4,40,24,.8))}
+.hero .in{position:relative;z-index:1;padding:2rem 0}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.2;margin-bottom:1rem}
+.hero p{max-width:640px;margin:0 auto 1.8rem;font-size:1.15rem;opacity:.92}
+.stats{display:flex;justify-content:center;gap:clamp(1rem,4vw,3rem);margin-top:2.2rem;flex-wrap:wrap}
+.stats b{display:block;font-size:2.4rem}
+.stats small{opacity:.85}
+section{padding:4.5rem 0}
+.sh{text-align:center;margin-bottom:2.4rem}
+.sh h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
+.sh p{color:var(--mute)}
+.divs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.div{position:relative;height:190px;border-radius:var(--r);overflow:hidden;cursor:pointer;color:#fff;box-shadow:var(--shadow);background:var(--g)}
+.div img,.card .ph img,.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .5s}
+.div:hover img,.card:hover img,.post:hover img{transform:scale(1.08)}
+.div::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.75))}
+.div .t{position:absolute;z-index:1;bottom:.9rem;left:1rem}
+.div h3{font-size:1.4rem}
+.div .div-img{position:absolute;inset:0}
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-bottom:1.6rem}
+.search{flex:1 1 280px;max-width:420px;padding:.7rem 1.2rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.chip{padding:.35rem 1rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s;border:1px solid var(--line)}
+.card:hover{transform:translateY(-6px)}
+.ph{position:relative;height:170px;background:var(--g);overflow:hidden;display:grid;place-items:center;color:#fff;font-size:3.4rem;font-weight:700}
+.ph img{position:absolute;inset:0}
+.card .b{padding:1rem 1.1rem 1.2rem}
+.card h3{font-size:1.25rem}
+.tag{display:inline-block;font-size:.78rem;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);padding:.05rem .7rem;border-radius:99px;font-weight:600}
+.card p{color:var(--mute);font-size:.95rem;margin-top:.4rem}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.6rem}
+.post{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.post .im{height:210px;background:var(--g);overflow:hidden}
+.post .b{padding:1.3rem}
+.post h3{margin:.5rem 0;font-size:1.3rem;line-height:1.4}
+.post p{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:2rem;display:none}
+dialog{border:0;border-radius:26px;padding:0;margin:auto;width:min(680px,92vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.5)}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.93)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(5,20,12,.65);backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+dialog .im{position:relative;height:min(330px,42vh);background:var(--g);overflow:hidden;display:grid;place-items:center}
+dialog .im .big{font-size:6rem;font-weight:700;color:rgba(255,255,255,.85)}
+dialog .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+dialog .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.78))}
+dialog .ov{position:absolute;z-index:1;left:1.5rem;right:1.5rem;bottom:1.2rem;color:#fff}
+dialog .ov h2{font-size:clamp(2rem,6vw,2.8rem);line-height:1.2;margin-top:.3rem}
+dialog .ov .tag{background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(4px)}
+dialog .x{position:absolute;top:14px;right:14px;z-index:3;background:rgba(0,0,0,.5);color:#fff;border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:transform .2s,background .2s}
+dialog .x:hover{background:var(--brand2);transform:rotate(90deg)}
+dialog .c{padding:1.5rem 1.6rem 1.7rem}
+dialog .en{color:var(--mute);font-size:1.05rem}
+dialog .fc{display:grid;gap:.8rem;margin-top:1.2rem}
+dialog .f{display:flex;gap:.9rem;align-items:flex-start;padding:.9rem 1rem;border-radius:16px;background:color-mix(in srgb,var(--brand2) 7%,var(--card));border:1px solid var(--line)}
+dialog .f>span{font-size:1.7rem;line-height:1.2}
+dialog .f small{display:block;color:var(--mute);font-size:.8rem}
+dialog .f b{font-weight:600;font-size:1.02rem;line-height:1.5}
+.card .fl{color:var(--brand);font-weight:600;font-size:.88rem;margin-top:.5rem}
+dialog .im img{transition:opacity .45s}
+dialog .ga{position:absolute;z-index:2;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;cursor:pointer;transition:background .2s}
+dialog .ga:hover{background:var(--brand)}
+dialog .ga.l{left:12px}dialog .ga.r{right:12px}
+dialog .cnt{position:absolute;z-index:2;top:16px;left:16px;background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
+dialog .thumbs{display:flex;gap:.5rem;overflow-x:auto;padding:.7rem 1.2rem;scrollbar-width:thin}
+dialog .thumbs:empty{display:none}
+dialog .thumbs button{flex:0 0 auto;width:78px;height:56px;border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;opacity:.65;background:var(--line);transition:.2s}
+dialog .thumbs button.on{border-color:var(--brand);opacity:1}
+dialog .thumbs img{width:100%;height:100%;object-fit:cover}
+dialog .sec{margin-top:1.4rem}
+dialog .sec h4{font-size:1.1rem;margin-bottom:.4rem;color:var(--brand)}
+dialog .sec p{color:var(--ink);opacity:.9;white-space:pre-line}
+dialog .sk{height:.9rem;border-radius:8px;margin:.5rem 0;background:linear-gradient(90deg,var(--line),transparent,var(--line));background-size:200%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-200%}}
+dialog .src{font-size:.8rem;color:var(--mute);margin-top:.8rem}
+dialog .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:1.2rem 0}
+dialog .info div{background:color-mix(in srgb,var(--brand) 9%,var(--card));border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem}
+dialog .info small{display:block;color:var(--mute);font-size:.8rem}
+dialog .info b{font-size:1.1rem}
+dialog .acts{display:flex;gap:.6rem;align-items:center;margin-top:1.3rem;flex-wrap:wrap}
+dialog .acts .sp{flex:1}
+dialog .nv{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:.5rem 1rem;border-radius:99px;font:inherit;cursor:pointer}
+dialog .nv:hover{border-color:var(--brand);color:var(--brand)}
+footer{background:#06281a;color:#cfe3d7;text-align:center;padding:2.5rem 1rem}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:700px){nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#top" class="logo">৬৪ <span>জেলা</span></a>
+  <nav><a href="#divisions">বিভাগ</a><a href="#districts">জেলা</a><a href="#blog">ব্লগ</a>
+  <button class="icon" id="theme" aria-label="থিম পরিবর্তন">🌙</button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <img id="heroImg" data-wiki="Sundarbans" alt="সুন্দরবন">
+  <div class="in wrap">
+    <h1>নদী-পাহাড়-সাগরের দেশ,<br>৬৪ জেলার বাংলাদেশ</h1>
+    <p>উত্তরের পঞ্চগড় থেকে দক্ষিণের বরগুনা, পাহাড়ের বান্দরবান থেকে হাওরের সুনামগঞ্জ — প্রতিটি জেলার গল্প এক জায়গায়।</p>
+    <a class="btn" href="#districts">জেলা ঘুরে দেখুন ↓</a>
+    <div class="stats">
+      <div><b data-n="8">০</b><small>বিভাগ</small></div>
+      <div><b data-n="64">০</b><small>জেলা</small></div>
+      <div><b data-n="495">০</b><small>উপজেলা (প্রায়)</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="divisions"><div class="wrap">
+  <div class="sh reveal"><h2>আটটি বিভাগ</h2><p>ক্লিক করলে সেই বিভাগের জেলাগুলো দেখা যাবে</p></div>
+  <div class="divs" id="divGrid"></div>
+</div></section>
+
+<section id="districts" style="background:color-mix(in srgb,var(--brand) 6%,var(--bg))"><div class="wrap">
+  <div class="sh reveal"><h2>সব জেলা</h2><p id="count"></p></div>
+  <div class="tools"><input class="search" id="q" type="search" placeholder="🔍 জেলার নাম লিখুন (বাংলা বা English)"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">কোনো জেলা পাওয়া যায়নি 😕</p>
+</div></section>
+
+<section id="blog"><div class="wrap">
+  <div class="sh reveal"><h2>সাম্প্রতিক ব্লগ</h2><p>বাংলাদেশকে জানার কিছু গল্প</p></div>
+  <div class="posts" id="posts"></div>
+</div></section>
+</main>
+
+<footer><p>🇧🇩 ৬৪ জেলার বাংলাদেশ · ছবি: উইকিপিডিয়া / উইকিমিডিয়া কমন্স</p></footer>
+
+<dialog id="dlg"><button class="x" id="close" aria-label="বন্ধ">✕</button><div class="im" id="dIm"></div><div class="thumbs" id="dTh"></div><div class="c" id="dC"></div></dialog>
+
+<script>
+'use strict';
+const DIV = ['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'];
+const DIV_IMG = ['Lalbagh Fort','Kaptai Lake','Somapura Mahavihara','Sundarbans','Kuakata','Srimangal','Tajhat Palace','Mymensingh'];
+// bn | english | division index | highlight | wiki image title (optional)
+const RAW = `ঢাকা|Dhaka|0|রাজধানী; আহসান মঞ্জিল, লালবাগ কেল্লা ও পুরান ঢাকার ঐতিহ্য|Ahsan Manzil
+গাজীপুর|Gazipur|0|ভাওয়াল জাতীয় উদ্যান ও শিল্পাঞ্চল|Bhawal National Park
+নারায়ণগঞ্জ|Narayanganj|0|শীতলক্ষ্যা তীরের বন্দর, পোশাকশিল্প ও সোনারগাঁও|Sonargaon
+নরসিংদী|Narsingdi|0|তাঁতশিল্প ও কলার জন্য পরিচিত
+মানিকগঞ্জ|Manikganj|0|পদ্মা ও যমুনা বিধৌত কৃষিপ্রধান জেলা
+মুন্সীগঞ্জ|Munshiganj|0|বিক্রমপুরের ঐতিহ্য ও ইদ্রাকপুর কেল্লা|Idrakpur Fort
+কিশোরগঞ্জ|Kishoreganj|0|হাওর অঞ্চল ও ঈশা খাঁর স্মৃতিবিজড়িত ভূমি
+টাঙ্গাইল|Tangail|0|টাঙ্গাইল শাড়ি ও আতিয়া মসজিদ|Atia Mosque
+ফরিদপুর|Faridpur|0|পদ্মাপাড়ের জেলা, কবি জসীমউদ্‌দীনের জন্মস্থান
+গোপালগঞ্জ|Gopalganj|0|বঙ্গবন্ধুর জন্মস্থান টুঙ্গিপাড়া|Tungipara Upazila
+মাদারীপুর|Madaripur|0|পদ্মা-আড়িয়াল খাঁ বেষ্টিত নদীমাতৃক জেলা
+রাজবাড়ী|Rajbari|0|পদ্মা তীরের শান্ত জেলা ও রেলের ঐতিহ্য
+শরীয়তপুর|Shariatpur|0|পদ্মা-মেঘনার মিলনস্থলের জেলা
+চট্টগ্রাম|Chittagong|1|বন্দরনগরী; পতেঙ্গা সমুদ্রসৈকত ও পাহাড়ঘেরা শহর|Patenga
+কক্সবাজার|Cox's Bazar|1|বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত|Cox's Bazar
+কুমিল্লা|Comilla|1|ময়নামতি বৌদ্ধ বিহার ও রসমালাই|Mainamati
+ব্রাহ্মণবাড়িয়া|Brahmanbaria|1|সংগীতের শহর; ওস্তাদ আলাউদ্দিন খাঁর জন্মভূমি
+চাঁদপুর|Chandpur|1|ইলিশের জেলা, পদ্মা-মেঘনার মোহনা
+ফেনী|Feni|1|ত্রিপুরা সীমান্তবর্তী সমতল জেলা
+লক্ষ্মীপুর|Lakshmipur|1|মেঘনা তীরবর্তী কৃষি ও মৎস্যসমৃদ্ধ জেলা
+নোয়াখালী|Noakhali|1|বঙ্গোপসাগরঘেঁষা চর ও নদীর জেলা
+খাগড়াছড়ি|Khagrachhari|1|পাহাড় ও আদিবাসী সংস্কৃতির জেলা
+রাঙ্গামাটি|Rangamati|1|কাপ্তাই হ্রদ ও ঝুলন্ত সেতু|Kaptai Lake
+বান্দরবান|Bandarban|1|নাফাখুম, নীলগিরি ও পাহাড়ি জীবন|Nafakhum Waterfall;Bandarban District;Bandarban;Sangu River;Nilgiri, Bandarban
+রাজশাহী|Rajshahi|2|রেশম, আম ও পদ্মাপাড়ের শহর
+নওগাঁ|Naogaon|2|পাহাড়পুর বৌদ্ধ বিহার (ইউনেস্কো ঐতিহ্য)|Somapura Mahavihara
+নাটোর|Natore|2|নাটোর রাজবাড়ি ও কাঁচাগোল্লা|Natore Rajbari
+চাঁপাইনবাবগঞ্জ|Chapai Nawabganj|2|আমের রাজধানী ও ছোট সোনা মসজিদ|Choto Sona Mosque
+বগুড়া|Bogra|2|মহাস্থানগড় ও বগুড়ার দই|Mahasthangarh
+জয়পুরহাট|Joypurhat|2|উত্তরের কৃষিপ্রধান জেলা
+পাবনা|Pabna|2|পদ্মা তীরের জেলা, হার্ডিঞ্জ ব্রিজ|Hardinge Bridge
+সিরাজগঞ্জ|Sirajganj|2|যমুনা সেতু ও তাঁতশিল্প|Bangabandhu Bridge
+খুলনা|Khulna|3|সুন্দরবনের প্রবেশদ্বার|Sundarbans
+বাগেরহাট|Bagerhat|3|ষাট গম্বুজ মসজিদ (ইউনেস্কো ঐতিহ্য)|Sixty Dome Mosque
+সাতক্ষীরা|Satkhira|3|চিংড়ি চাষ ও সুন্দরবনসংলগ্ন জেলা
+যশোর|Jessore|3|খেজুরের রস ও দক্ষিণ-পশ্চিমের প্রাচীন শহর
+নড়াইল|Narail|3|চিত্রা নদী ও শিল্পী এস এম সুলতানের জন্মভূমি
+মাগুরা|Magura|3|মধুমতী ও নবগঙ্গা তীরের জেলা
+ঝিনাইদহ|Jhenaidah|3|কৃষিপ্রধান ও কবি-সাহিত্যিকের জেলা
+কুষ্টিয়া|Kushtia|3|লালন শাহের আখড়া ও রবীন্দ্র কুঠিবাড়ি|Shilaidaha Kuthibari;Kushtia District;Kushtia;Lalon;Padma River
+চুয়াডাঙ্গা|Chuadanga|3|ভারত সীমান্তের কাছের শান্ত জেলা
+মেহেরপুর|Meherpur|3|মুজিবনগর — স্বাধীনতার প্রথম সরকারের শপথস্থল|Mujibnagar
+বরিশাল|Barisal|4|নদী-খালের শহর, দক্ষিণের প্রাণকেন্দ্র
+ভোলা|Bhola|4|বাংলাদেশের বৃহত্তম দ্বীপজেলা
+ঝালকাঠি|Jhalokati|4|খাল-বিল ও পেয়ারার জেলা
+পটুয়াখালী|Patuakhali|4|কুয়াকাটা সমুদ্রসৈকত — সূর্যোদয় ও সূর্যাস্ত দুটোই দেখা যায়|Kuakata
+পিরোজপুর|Pirojpur|4|ভাসমান পেয়ারা বাজারের জেলা
+বরগুনা|Barguna|4|সবুজ ও সাগরঘেঁষা জেলা
+সিলেট|Sylhet|5|চা-বাগান, ঝরনা ও রাতারগুল জলাবন|Ratargul Swamp Forest
+মৌলভীবাজার|Moulvibazar|5|চায়ের রাজধানী শ্রীমঙ্গল|Srimangal
+হবিগঞ্জ|Habiganj|5|চা-বাগান ও প্রাকৃতিক গ্যাসের জেলা
+সুনামগঞ্জ|Sunamganj|5|হাওর অঞ্চল; টাঙ্গুয়ার হাওর|Tanguar Haor
+রংপুর|Rangpur|6|উত্তরের বিভাগীয় শহর, তাজহাট জমিদারবাড়ি|Tajhat Palace
+দিনাজপুর|Dinajpur|6|কান্তজিউ মন্দির ও সুগন্ধি চাল|Kantaji Temple
+গাইবান্ধা|Gaibandha|6|ব্রহ্মপুত্র-তিস্তা বিধৌত জেলা
+কুড়িগ্রাম|Kurigram|6|চর ও নদীর জীবনের জেলা
+লালমনিরহাট|Lalmonirhat|6|রেলজংশন ও তিস্তা নদীর তীরের জেলা
+নীলফামারী|Nilphamari|6|উত্তরের কৃষি ও রেলওয়ে শহর
+পঞ্চগড়|Panchagarh|6|সর্বউত্তরের জেলা; চা ও কুয়াশার সকাল
+ঠাকুরগাঁও|Thakurgaon|6|উত্তরের সমতল ভূমি ও ধানের জেলা
+ময়মনসিংহ|Mymensingh|7|ব্রহ্মপুত্র তীরের শহর, মুক্তাগাছার মণ্ডা
+জামালপুর|Jamalpur|7|ব্রহ্মপুত্র-যমুনা বিধৌত জেলা
+নেত্রকোণা|Netrakona|7|হাওর ও গারো পাহাড়ঘেঁষা জেলা
+শেরপুর|Sherpur|7|ভারতের মেঘালয় সীমান্তবর্তী পাহাড়ি জেলা|Sherpur District, Bangladesh;Sherpur, Bangladesh;Sherpur Upazila;Garo Hills`;
+
+const FC = Object.fromEntries(`Dhaka|বাকরখানি, কাচ্চি ও হাজীর বিরিয়ানি|জামদানি শাড়ি, রিকশা আর্ট ও পুরান ঢাকার জন্মাষ্টমী শোভাযাত্রা
+Gazipur|ভাওয়ালের কাঁঠাল ও গ্রামীণ পিঠা-পুলি|ভাওয়াল রাজবাড়ির ইতিহাস ও গ্রামবাংলার মেলা
+Narayanganj|শীতলক্ষ্যা-মেঘনার টাটকা মাছের পদ|সোনারগাঁওয়ের লোকশিল্প ঐতিহ্য ও রূপগঞ্জের জামদানি বুনন
+Narsingdi|দেশি কলা, মাছ-ভাত ও ঘরোয়া পিঠা|তাঁতের গামছা-লুঙ্গি ও তাঁতিপাড়ার ঐতিহ্য
+Manikganj|পদ্মা-যমুনার মাছ ও দুধের মিষ্টি|গ্রামীণ মেলা ও লোকগান
+Munshiganj|বিক্রমপুরের পিঠা ও আলুর নানা পদ|বিক্রমপুরের বৌদ্ধ ঐতিহ্য ও অতীশ দীপঙ্করের জন্মভূমি
+Kishoreganj|হাওরের মাছ ও দুধ-দই|ময়মনসিংহ গীতিকা, জয়নুল আবেদিনের শিল্প-ঐতিহ্য ও শোলাকিয়া ঈদগাহ
+Tangail|পোড়াবাড়ির চমচম|টাঙ্গাইল তাঁতের শাড়ি ও মধুপুরের গারো-কোচ সংস্কৃতি
+Faridpur|খেজুরের রস-গুড় ও পিঠা|পল্লীকবি জসীমউদ্‌দীনের পল্লীগীতির ঐতিহ্য
+Gopalganj|ছানার মিষ্টি ও নদীর মাছ|ওড়াকান্দির মতুয়া ধর্মীয় ঐতিহ্য ও হরিচাঁদ ঠাকুরের মেলা
+Madaripur|পদ্মার ইলিশ ও পিঠা|নৌকাবাইচ ও জারিগান
+Rajbari|পদ্মার মাছ ও দেশি মিষ্টি|বাউল-ফকিরি গান ও গ্রামীণ মেলা
+Shariatpur|ইলিশ ও পদ্মার মাছ|নৌকাবাইচ ও জারিগান
+Chittagong|মেজবানি গরুর মাংস, কালা ভুনা ও শুঁটকি|চাটগাঁইয়া ভাষা, মেজবান আয়োজন ও জব্বারের বলীখেলা
+Cox's Bazar|শুঁটকি, চিংড়ি ও সামুদ্রিক মাছ|রাখাইন সম্প্রদায়ের উৎসব, বৌদ্ধ মন্দির ও হাতে বোনা বস্ত্র
+Comilla|রসমালাই ও মাতৃভাণ্ডারের মিষ্টি|কুমিল্লার খাদি কাপড় ও ময়নামতির বৌদ্ধ ঐতিহ্য
+Brahmanbaria|দুধ-দই ও ছানার মিষ্টি|উচ্চাঙ্গ সংগীতের ঘরানা ও কীর্তনচর্চা
+Chandpur|ইলিশ ভাপা ও ইলিশ পোলাও|মেঘনা-পদ্মার জেলে-জীবন ও নৌকাবাইচ
+Feni|নোনা ইলিশ ও ঘরোয়া পিঠা|জারি-সারি গান ও গ্রামীণ মেলা
+Lakshmipur|মেঘনার ইলিশ ও নদীর মাছ|মেঘনা উপকূলের জেলে-সংস্কৃতি
+Noakhali|ঝাল-মসলাদার মাংস, শুঁটকি ও সমুদ্রের মাছ|আঞ্চলিক ভাষা, চরের জীবন ও ১৯৪৬ সালে গান্ধীর শান্তি মিশনের স্মৃতি
+Khagrachhari|বাঁশকোড়ল, পাজন ও বাঁশের চোঙায় রান্না|চাকমা, মারমা ও ত্রিপুরাদের বিজু-সাংগ্রাই-বৈসুক উৎসব
+Rangamati|বাঁশকোড়ল, পোড়া মাছ ও কাপ্তাই হ্রদের মাছ|চাকমাদের পিনোন-হাদি বুনন ও বিজু উৎসব
+Bandarban|বাঁশের চোঙায় রান্না ভাত-মাংস ও পাহাড়ি সবজি|ম্রো, মারমা, ত্রিপুরা ও বমদের উৎসব এবং সাংগ্রাই
+Rajshahi|ক্ষীরসাপাতি আম, লিচু ও মিষ্টি পান|রাজশাহী সিল্ক ও বরেন্দ্র জাদুঘরের প্রত্নঐতিহ্য
+Naogaon|নওগাঁর চালের পিঠা ও আম|সাঁওতাল ও ওরাঁও আদিবাসীদের নৃত্য-সংগীত
+Natore|কাঁচাগোল্লা|রানি ভবানীর ঐতিহ্য ও দিঘাপতিয়া রাজবাড়ি
+Chapai Nawabganj|ক্ষীরসাপাতি, ল্যাংড়া ও গোপালভোগ আম|গম্ভীরা লোকগান
+Bogra|বগুড়ার দই|মহাস্থানগড়ের পৌণ্ড্রনগর ঐতিহ্য ও করতোয়া তীরের মেলা
+Joypurhat|আখের গুড় ও পিঠা|সাঁওতাল সম্প্রদায়ের বসতি ও কৃষিভিত্তিক উৎসব
+Pabna|ইছামতী-পদ্মার মাছ ও দেশি মিষ্টি|পাবনার তাঁত ও হিমাইতপুরের সৎসঙ্গ আশ্রম
+Sirajganj|যমুনার মাছ, ঘি ও দই|বেলকুচির তাঁত ও শাহজাদপুরে রবীন্দ্রনাথের কাছারিবাড়ি
+Khulna|চিংড়ির মালাইকারি, কাঁকড়া ও সুন্দরবনের মধু|বাওয়ালি-মৌয়ালিদের জীবন ও বনবিবির পূজা
+Bagerhat|চিংড়ি, ডাব ও সুন্দরবনের মধু|খান জাহান আলীর ঐতিহ্য ও ষাট গম্বুজ মসজিদ
+Satkhira|চিংড়ি, কাঁকড়া ও সুন্দরবনের মধু|বনবিবির পূজা ও মৌয়ালদের মধু সংগ্রহের রীতি
+Jessore|খেজুরের রস ও পাটালি গুড়|মাইকেল মধুসূদন দত্তের সাগরদাঁড়ি
+Narail|খেজুরের গুড় ও চিত্রা নদীর মাছ|শিল্পী এস এম সুলতানের শিল্পচর্চা ও জমিদারবাড়ির ঐতিহ্য
+Magura|খেজুরের গুড় ও ক্ষীরের পুলি পিঠা|মধুমতী তীরের লোকসংগীত ও যাত্রা
+Jhenaidah|খেজুরের গুড় ও কলা|বাউল-ফকিরি গান ও পালাগান
+Kushtia|তিলের খাজা|লালন শাহের বাউলগান, ছেঁউড়িয়া আখড়া ও শিলাইদহের কুঠিবাড়ি
+Chuadanga|খেজুরের গুড়, পিঠা ও পায়েস|বাউলগান ও গ্রামীণ মেলা
+Meherpur|দেশি মিষ্টি ও গুড়ের পিঠা|মুজিবনগরের আম্রকানন ও স্বাধীনতার ঐতিহ্য
+Barisal|ইলিশ ও কীর্তনখোলার মাছ|নৌকাবাইচ ও জারিগান
+Bhola|মহিষের দুধের দই ও ইলিশ|মেঘনার চরে জেলে-জীবন ও যাত্রাপালা
+Jhalokati|পেয়ারা, আমড়া ও কলা|খাল-বিলের নৌপথ ও হাট-বাজার সংস্কৃতি
+Patuakhali|ইলিশ, শুঁটকি ও সামুদ্রিক মাছ|রাখাইন সম্প্রদায়ের উৎসব ও সমুদ্রতীরের জেলে-জীবন
+Pirojpur|ভাসমান বাজারের পেয়ারা ও আমড়া|ভিমরুলি-স্বরূপকাঠির ভাসমান হাটের সংস্কৃতি
+Barguna|সামুদ্রিক মাছ, শুঁটকি ও নারিকেল|রাখাইন ও জেলে সম্প্রদায়ের জীবনধারা
+Sylhet|শাতকরা দিয়ে গরুর মাংস, আখনি পোলাও ও শিদল ভর্তা|ধামাইল গান, মণিপুরী নৃত্য, সিলেটি নাগরী লিপি ও শাহজালালের মাজার
+Moulvibazar|সাত রঙের চা ও আনারস|মণিপুরী রাসলীলা, খাসিয়া-ত্রিপুরা সংস্কৃতি ও চা-শ্রমিকদের জীবন
+Habiganj|চা, হাওরের মাছ ও শিদল|চা-বাগানের শ্রমজীবী সম্প্রদায় ও বানিয়াচংয়ের ঐতিহ্য
+Sunamganj|হাওরের মাছ ও হাঁসের মাংস|হাছন রাজা ও রাধারমণের গান, ভাটিয়ালি এবং নৌকাবাইচ
+Rangpur|হাঁড়িভাঙা আম ও তিস্তার মাছ|ভাওয়াইয়া গান ও পায়রাবন্দে বেগম রোকেয়ার জন্মস্থান
+Dinajpur|কাটারিভোগ চাল ও লিচু|কান্তজিউ মন্দিরের টেরাকোটা এবং সাঁওতাল-ওরাঁও সংস্কৃতি
+Gaibandha|ব্রহ্মপুত্র-তিস্তার মাছ ও চরের পিঠা|ভাওয়াইয়া-চটকা গান ও চর অঞ্চলের জীবন
+Kurigram|তিস্তা-ধরলার মাছ ও চালের পিঠা|ভাওয়াইয়া গানের ঐতিহ্য ও চরের জীবন
+Lalmonirhat|তিস্তার মাছ ও ভাত-ভর্তা|ভাওয়াইয়া গান ও তিস্তা তীরের চরের জীবন
+Nilphamari|চালের পিঠা ও তিস্তার মাছ|রাজবংশী সংস্কৃতি ও ভাওয়াইয়া গান
+Panchagarh|তেঁতুলিয়ার চা ও শীতের ভাপা পিঠা|ভিতরগড়ের প্রত্নস্থল এবং রাজবংশী-সাঁওতাল সংস্কৃতি
+Thakurgaon|নানা ধরনের চালের পিঠা ও পায়েস|সাঁওতাল ও রাজবংশী সংস্কৃতির মিলন
+Mymensingh|মুক্তাগাছার মণ্ডা|ময়মনসিংহ গীতিকা ও জয়নুল আবেদিন সংগ্রহশালা
+Jamalpur|ব্রহ্মপুত্রের মাছ ও পিঠা|নকশিকাঁথা ও লোকগান
+Netrakona|নেত্রকোণার বালিশ মিষ্টি ও হাওরের মাছ|ময়মনসিংহ গীতিকা এবং বিরিশিরির গারো-হাজং সংস্কৃতি
+Sherpur|গারোদের বাঁশের নলে রান্না খাবার ও পিঠা|গারো ও হাজংদের ওয়াংগালা উৎসব`.split('\n').map(l => { const [k, f, c] = l.split('|'); return [k, { f, c }]; }));
+
+const D = RAW.split('\n').map((l, i) => {
+  const [bn, en, d, tip, img] = l.split('|');
+  const cands = [...(img ? img.split(';') : []), `${en} District`, `${en} Sadar Upazila`, en];
+  return { id: i, bn, en, div: +d, tip, img: cands[0], cands, food: FC[en].f, culture: FC[en].c };
+});
+
+const POSTS = [
+  { t:'প্রশাসনিক কাঠামো: বিভাগ থেকে ইউনিয়ন', tag:'জানা-অজানা', img:'Dhaka', p:'বাংলাদেশ ৮টি বিভাগ, ৬৪টি জেলা এবং প্রায় ৪৯৫টি উপজেলায় বিভক্ত। ২০১৫ সালে ময়মনসিংহ বিভাগ গঠনের পর বিভাগ সংখ্যা সাত থেকে বেড়ে আট হয়।' },
+  { t:'সুন্দরবন: ম্যানগ্রোভের রাজ্য', tag:'প্রকৃতি', img:'Sundarbans', p:'খুলনা, বাগেরহাট ও সাতক্ষীরা জুড়ে বিস্তৃত সুন্দরবন পৃথিবীর বৃহত্তম ম্যানগ্রোভ বনগুলোর একটি এবং রয়েল বেঙ্গল টাইগারের আবাস। এটি ইউনেস্কো বিশ্ব ঐতিহ্যের তালিকাভুক্ত।' },
+  { t:'চায়ের দেশ শ্রীমঙ্গলে এক সকাল', tag:'ভ্রমণ', img:'Srimangal', p:'মৌলভীবাজারের শ্রীমঙ্গলে সবুজ টিলার ওপর চা-বাগানের সারি, সাত রঙের চা আর লাউয়াছড়ার বনপথ — ভ্রমণপ্রেমীদের জন্য এক অসাধারণ গন্তব্য।' },
+  { t:'কক্সবাজার ও কুয়াকাটা: সাগরের দুই রূপ', tag:'সমুদ্র', img:'Kuakata', p:'কক্সবাজারের দীর্ঘ বালুকাবেলা আর কুয়াকাটার সূর্যোদয়-সূর্যাস্ত — দুই সৈকত দুই রকম অভিজ্ঞতা দেয়। যাওয়ার আগে জোয়ার-ভাটার সময় দেখে নিন।' }
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const bnNum = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const grad = i => `linear-gradient(135deg,hsl(${(i * 47) % 360} 60% 38%),hsl(${(i * 47 + 50) % 360} 65% 28%))`;
+
+/* ---------- Wikipedia image loader (no manual links needed) ---------- */
+const imgCache = new Map();
+async function fetchImages(titles) {
+  const todo = [...new Set(titles)].filter(t => !imgCache.has(t));
+  for (let i = 0; i < todo.length; i += 40) {
+    const chunk = todo.slice(i, i + 40);
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=800&titles=' + encodeURIComponent(chunk.join('|'));
+    try {
+      const { query } = await (await fetch(url)).json();
+      const alias = {};
+      [...(query.normalized || []), ...(query.redirects || [])].forEach(x => alias[x.from] = x.to);
+      const byTitle = {};
+      Object.values(query.pages || {}).forEach(p => byTitle[p.title] = p.thumbnail?.source || null);
+      chunk.forEach(t => { let x = alias[t] || t; x = alias[x] || x; imgCache.set(t, byTitle[x] || null); });
+    } catch { chunk.forEach(t => imgCache.set(t, null)); }
+  }
+}
+function paint(root = document) {
+  root.querySelectorAll('img[data-wiki]:not([src])').forEach(img => {
+    if (!imgCache.has(img.dataset.wiki)) return;   // not fetched yet: wait
+    const src = imgCache.get(img.dataset.wiki);
+    if (!src) return img.remove();
+    img.loading = 'lazy';
+    img.onload = () => img.classList.add('on');
+    img.onerror = () => img.remove();
+    img.src = src;
+  });
+}
+const ready = async () => {
+  await fetchImages([...D.flatMap(d => d.cands), ...DIV_IMG, ...POSTS.map(p => p.img), 'Sundarbans']);
+  D.forEach(d => imgCache.set(d.img, d.cands.map(c => imgCache.get(c)).find(Boolean) || null));
+  paint();
+};
+
+/* ---------- Render ---------- */
+$('#divGrid').innerHTML = DIV.map((n, i) => `
+  <div class="div" style="--g:${grad(i * 3)}" data-div="${i}">
+    <img data-wiki="${DIV_IMG[i]}" alt="${n} বিভাগ">
+    <div class="t"><h3>${n} বিভাগ</h3><small>${bnNum(D.filter(d => d.div === i).length)}টি জেলা</small></div>
+  </div>`).join('');
+
+$('#posts').innerHTML = POSTS.map((p, i) => `
+  <article class="post reveal" style="--g:${grad(i * 5 + 2)}">
+    <div class="im"><img data-wiki="${p.img}" alt="${p.t}"></div>
+    <div class="b"><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.p}</p></div>
+  </article>`).join('');
+
+let activeDiv = -1;
+$('#chips').innerHTML = ['সব', ...DIV].map((n, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-d="${i - 1}">${n}</button>`).join('');
+
+function renderGrid() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = D.filter(d => (activeDiv < 0 || d.div === activeDiv) && (!q || d.bn.includes(q) || d.en.toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.map(d => `
+    <article class="card" data-id="${d.id}">
+      <div class="ph" style="--g:${grad(d.id)}">${d.bn[0]}<img data-wiki="${d.img}" alt="${d.bn}"></div>
+      <div class="b"><span class="tag">${DIV[d.div]}</span><h3>${d.bn} <small style="color:var(--mute);font-weight:400;font-size:.8rem">${d.en}</small></h3><p>${d.tip}</p><p class="fl">🍛 ${d.food.split('ও ')[0].split(', ')[0]}</p></div>
+    </article>`).join('');
+  view = list;
+  $('#empty').style.display = list.length ? 'none' : 'block';
+  $('#count').textContent = `${bnNum(list.length)}টি জেলা দেখানো হচ্ছে`;
+  paint($('#grid'));
+}
+
+/* ---------- Events ---------- */
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  activeDiv = +b.dataset.d;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  renderGrid();
+});
+$('#q').addEventListener('input', renderGrid);
+$('#divGrid').addEventListener('click', e => {
+  const c = e.target.closest('.div'); if (!c) return;
+  const idx = +c.dataset.div;
+  document.querySelector(`.chip[data-d="${idx}"]`).click();
+  $('#districts').scrollIntoView({ behavior: 'smooth' });
+});
+const dlg = $('#dlg');
+let view = D, cur = 0, photos = [], pi = 0;
+const BEST = ['অক্টোবর–মার্চ (শীতের মৌসুম)','নভেম্বর–মার্চ; পাহাড়ে বর্ষায়ও সবুজের সৌন্দর্য','শীতকাল; আমের জন্য মে–জুলাই','নভেম্বর–ফেব্রুয়ারি (সুন্দরবনের জন্য সেরা)','নভেম্বর–ফেব্রুয়ারি','বর্ষা (ঝরনা ও জলাবন) এবং শীতে চা-বাগান','অক্টোবর–ফেব্রুয়ারি','শীতকাল ও বর্ষা (হাওর ও নদীর সৌন্দর্য)'];
+const BAD = /\.svg|flag|map|logo|icon|symbol|seal|emblem|locator|location|question|ambox|edit|pog|crystal|wiki|commons|stub|portal|disambig|arrow|button|chart|diagram|coat|signature|increase|decrease|steady|\.gif|\.webm|\.ogv|\.pdf|\.tif|\.ogg|\.oga|\.mp3/i;
+const gal = new Map();
+async function loadGallery(d) {
+  if (gal.has(d.id)) return gal.get(d.id);
+  const api = 'https://en.wikipedia.org/w/api.php?format=json&origin=*&redirects=1&';
+  const titles = [...new Set(d.cands.slice(0, 2))].join('|');
+  const j = u => fetch(u).then(r => r.json()).catch(() => null);
+  const [im, bn] = await Promise.all([
+    j(api + 'action=query&generator=images&gimlimit=40&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&titles=' + encodeURIComponent(titles)),
+    j('https://bn.wikipedia.org/w/api.php?format=json&origin=*&redirects=1&action=query&prop=extracts&exintro=1&explaintext=1&exchars=1100&titles=' + encodeURIComponent(d.bn + ' জেলা'))
+  ]);
+  const list = Object.values(im?.query?.pages || {})
+    .filter(p => !BAD.test(p.title) && /jpeg|png/.test(p.imageinfo?.[0]?.mime || '') && (p.imageinfo[0].width || 0) >= 500)
+    .map(p => p.imageinfo[0].thumburl || p.imageinfo[0].url);
+  const first = imgCache.get(d.img);
+  const out = { photos: [...new Set([first, ...list].filter(Boolean))].slice(0, 10), text: Object.values(bn?.query?.pages || {})[0]?.extract || '' };
+  gal.set(d.id, out);
+  return out;
+}
+function showPhoto() {
+  const img = $('#hImg'); if (!img || !photos.length) return;
+  img.style.opacity = 0;
+  img.onload = () => img.style.opacity = 1;
+  img.onerror = () => img.style.opacity = 0;
+  img.src = photos[pi];
+  $('#cnt').textContent = `${bnNum(pi + 1)} / ${bnNum(photos.length)}`;
+  $('#dTh').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === pi));
+  $('#dTh').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+function setPhotos(arr) {
+  photos = arr; pi = 0;
+  $('#dTh').innerHTML = photos.length > 1 ? photos.map((u, i) => `<button data-th="${i}" aria-label="ছবি ${bnNum(i + 1)}"><img src="${u}" loading="lazy" alt=""></button>`).join('') : '';
+  $('#dIm').querySelectorAll('.ga,.cnt').forEach(e => e.style.display = photos.length > 1 ? '' : 'none');
+  showPhoto();
+}
+async function openModal(id) {
+  const d = D[id], n = D.filter(x => x.div === d.div).length;
+  cur = id;
+  $('#dIm').style.setProperty('--g', grad(d.id));
+  $('#dIm').innerHTML = `<span class="big">${d.bn[0]}</span><img id="hImg" alt="" style="opacity:0">
+    <span class="cnt" id="cnt" style="display:none"></span>
+    <button class="ga l" data-ph="-1" aria-label="আগের ছবি" style="display:none">‹</button><button class="ga r" data-ph="1" aria-label="পরের ছবি" style="display:none">›</button>
+    <div class="ov"><span class="tag">${DIV[d.div]} বিভাগ</span><h2>${d.bn}</h2></div>`;
+  $('#dTh').innerHTML = '';
+  photos = []; setPhotos(imgCache.get(d.img) ? [imgCache.get(d.img)] : []);
+  $('#dC').innerHTML = `<p class="en">${d.en} District</p>
+    <p style="margin-top:.6rem;font-size:1.1rem">${d.tip}।</p>
+    <div class="fc"><div class="f"><span>🍛</span><div><small>স্থানীয় খাবার</small><b>${d.food}</b></div></div>
+      <div class="f"><span>🎭</span><div><small>স্থানীয় সংস্কৃতি</small><b>${d.culture}</b></div></div></div>
+    <div class="info"><div><small>বিভাগ</small><b>${DIV[d.div]}</b></div>
+      <div><small>বিভাগের জেলা</small><b>${bnNum(n)}টি</b></div>
+      <div><small>ক্রম</small><b>${bnNum(d.id + 1)} / ৬৪</b></div>
+      <div><small>ঘোরার সেরা সময়</small><b style="font-size:.95rem">${BEST[d.div]}</b></div></div>
+    <div class="sec" id="about"><h4>📖 জেলা সম্পর্কে</h4><div class="sk"></div><div class="sk"></div><div class="sk" style="width:60%"></div></div>
+    <div class="acts"><button class="nv" data-nav="-1">← আগের জেলা</button><button class="nv" data-nav="1">পরের জেলা →</button><span class="sp"></span>
+      <a class="btn" target="_blank" rel="noopener" href="https://bn.wikipedia.org/w/index.php?search=${encodeURIComponent(d.bn + ' জেলা')}">উইকিপিডিয়ায় পড়ুন ↗</a></div>
+    <p class="src">ছবি ও বিবরণের উৎস: উইকিপিডিয়া / উইকিমিডিয়া কমন্স</p>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  const g = await loadGallery(d);
+  if (cur !== id) return;
+  if (g.photos.length) setPhotos(g.photos);
+  $('#about').innerHTML = `<h4>📖 জেলা সম্পর্কে</h4><p>${g.text ? g.text.replace(/</g, '&lt;') : d.tip + '। ' + d.culture + '।'}</p>`;
+}
+dlg.addEventListener('click', e => {
+  const ph = e.target.closest('[data-ph]'), th = e.target.closest('[data-th]');
+  if (ph) { pi = (pi + +ph.dataset.ph + photos.length) % photos.length; showPhoto(); }
+  if (th) { pi = +th.dataset.th; showPhoto(); }
+});
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (c) openModal(+c.dataset.id);
+});
+dlg.addEventListener('click', e => {
+  const nb = e.target.closest('[data-nav]');
+  if (nb && view.length) {
+    const pos = view.findIndex(x => x.id === cur);
+    openModal(view[(pos + +nb.dataset.nav + view.length) % view.length].id);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!dlg.open) return;
+  if (e.key === 'ArrowRight') dlg.querySelector('[data-nav="1"]')?.click();
+  if (e.key === 'ArrowLeft') dlg.querySelector('[data-nav="-1"]')?.click();
+});
+$('#close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* theme */
+const root = document.documentElement;
+const setTheme = t => { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '☀️' : '🌙'; try { localStorage.setItem('theme', t); } catch {} };
+let saved; try { saved = localStorage.getItem('theme'); } catch {}
+setTheme(saved || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+$('#theme').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('show'), io.unobserve(e.target))), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('[data-n]').forEach(el => {
+  const end = +el.dataset.n; let n = 0;
+  const step = () => { n = Math.min(end, n + Math.ceil(end / 40)); el.textContent = bnNum(n); n < end && requestAnimationFrame(step); };
+  step();
+});
+
+renderGrid();
+ready().then(() => paint());
+</script>
+</body>
+</html>
