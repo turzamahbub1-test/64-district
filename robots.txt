@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://64-district-lime.vercel.app/sitemap.xml
