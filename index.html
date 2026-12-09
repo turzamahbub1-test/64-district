@@ -6,7 +6,7 @@
 <title>৬৪ জেলার বাংলাদেশ — ভ্রমণ ও তথ্যের ব্লগ</title>
 <meta name="google-site-verification" content="uRLvYGhqQEpRR7em4GB4F3DEW0sOfIcLRsEDAPmlroA" />
 <meta name="description" content="বাংলাদেশের ৮টি বিভাগ ও ৬৪টি জেলার ছবি, স্থানীয় খাবার, সংস্কৃতি ও দর্শনীয় স্থানের তথ্য এক জায়গায়।">
-<link rel="canonical" href="https://your-site.vercel.app/">
+<link rel="canonical" href="https://64-district-lime.vercel.app/">
 <meta property="og:title" content="৬৪ জেলার বাংলাদেশ — ভ্রমণ ও তথ্যের ব্লগ">
 <meta property="og:description" content="বাংলাদেশের ৮টি বিভাগ ও ৬৪টি জেলার ছবি, স্থানীয় খাবার, সংস্কৃতি ও দর্শনীয় স্থানের তথ্য এক জায়গায়।">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
       "@type": "WebSite",
       "name": "৬৪ জেলার বাংলাদেশ",
       "inLanguage": "bn",
-      "url": "https://your-site.vercel.app/",
+      "url": "https://64-district-lime.vercel.app/",
       "description": "বাংলাদেশের ৮টি বিভাগ ও ৬৪টি জেলার ছবি, স্থানীয় খাবার, সংস্কৃতি ও দর্শনীয় স্থানের তথ্য এক জায়গায়।"
     },
     {
@@ -531,7 +531,7 @@ async function openModal(id) {
   const g = await loadGallery(d);
   if (cur !== id) return;
   if (g.photos.length) setPhotos(g.photos);
-  $('#about').innerHTML = `<h4>📖 জেলা সম্পর্কে</h4><p>${g.text ? g.text.replace(/</g, '<') : d.tip + '। ' + d.culture + '।'}</p>`;
+  $('#about').innerHTML = `<h4>📖 জেলা সম্পর্কে</h4><p>${g.text ? g.text.replace(/</g, '&lt;') : d.tip + '। ' + d.culture + '।'}</p>`;
 }
 
 dlg.addEventListener('click', e => {
